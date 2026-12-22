@@ -1,21 +1,38 @@
 # Hillkraft Procurement Control
 
-A browser-based prototype for Hillkraft procurement, material movement, delivery verification, invoice reconciliation and management reporting.
+**SANORA TECH** procurement and material tracking workspace for Hillkraft.
 
-## Files
+## Frontend application
 
-- [Procurement Control HTML](./hillkraft-procurement-control.html)
-- [Business Requirements Document](./docs/BRD_SanoraTech_Hillkraft_Procurement_Platform.md)
+The React + TypeScript application is in [apps/web](./apps/web). It includes:
 
-## Branding
+- Secure sign-in against the configured API.
+- Management overview with PO, delivery, vendor, item and invoice KPIs.
+- Sitewise, itemwise and vendorwise drill-down dashboards.
+- Purchase order register, PO detail and sequential Project Manager / Management approval actions.
+- Purchase order creation with item lines, rates, tax and approver assignment.
+- Delivery / GRN entry with separate vendor DC, physically received, accepted and rejected quantities.
+- Site receipt verification with an explicit physical-check confirmation.
+- Invoice register view, including linked PO, supplier, invoice value and posted payments.
+- Responsive layout for desktop, tablet and mobile.
 
-Product: **SANORA TECH**  
-Workspace: **Hillkraft**
+## Run the frontend
 
-## Prototype scope
+```bash
+cd apps/web
+npm install
+cp .env.example .env
+npm run dev
+```
 
-The HTML prototype includes overview, sitewise, itemwise and vendorwise dashboards, PO and delivery drill-downs, DC/GRN and invoice views, sample records, and camera capture interface for supporting documents.
+Set `VITE_API_URL` to the deployed API base URL (default: `http://localhost:4000/api`).
 
-## Important implementation note
+## API contract
 
-This repository currently contains a front-end prototype and requirements document. The demo uses browser-local data. Production deployment still requires backend APIs/database, authentication and role-based authorization, secure document storage, audit logging, multi-user synchronization, and a tested offline queue/sync implementation. Demo records must be replaced with verified business data before operational use.
+The frontend expects authenticated endpoints for login, overview, projects, vendors, items, users, purchase orders, deliveries and invoices. PO creation/approval and delivery submission/site verification use POST workflow endpoints. The invoice screen is currently read-only; invoice intake, matching, approval and payment posting require finance API endpoints.
+
+## Important release notes
+
+This branch contains the frontend application source. The frontend has been syntax-checked, but a full dependency install, production build, browser QA and live API integration test have not been completed in this environment. Do not treat this branch as a production deployment until those checks and the backend/API deployment are complete.
+
+The original HTML prototype and business requirements document remain available in the repository.
